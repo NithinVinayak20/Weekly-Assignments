@@ -1,0 +1,20 @@
+import {expect, test} from '@playwright/test'
+test('Create Lead', async({page})=>{
+await page.goto("https://login.salesforce.com/")
+await page.getByRole('textbox',{name:'Email'}).fill("nithinvnk@gmail.com")
+await page.getByRole('button',{name:'Continue'}).click()
+await page.getByLabel("Password for nithinvnk@gmail.com").fill("Shyamkarthik@24")
+await page.getByRole('button',{name:'Log In'}).click()
+await page.getByRole('button',{name: 'App Launcher'}).click()
+await page.getByRole('button',{name: 'View All Applications'}).click()
+//await page.getByPlaceholder("Search apps or items...").fill("Leads")
+await page.locator("//a[@data-label='Leads']").click()
+await page.getByRole('button',{name: 'New'}).click()
+await page.getByRole('combobox',{name: 'Salutation'}).click()
+await page.getByRole('option',{name: 'Mr.'}).click()
+await page.getByRole('textbox',{name: 'Last Name'}).fill("Shyam")
+await page.getByRole('textbox',{name: 'Company'}).fill("TCS")
+await page.locator("//button[@name='SaveEdit']").click()
+await expect(page.getByText("Shyam").last()).toBeVisible()
+
+})
